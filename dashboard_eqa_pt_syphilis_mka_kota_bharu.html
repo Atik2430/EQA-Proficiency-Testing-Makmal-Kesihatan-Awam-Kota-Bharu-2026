@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal EQA PT Syphilis - MKA Kota Bharu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        clinical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#0d9488',
+                            600: '#0f766e',
+                            700: '#115e59',
+                            800: '#134e4a',
+                            900: '#0f3e3b',
+                        },
+                        navy: {
+                            50: '#f0f4f8',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-clinical-500 selection:text-white">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Tajuk Portal -->
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-clinical-500 rounded-xl text-white shadow-md shadow-clinical-500/20">
+                        <i class="fa-solid fa-microscope text-2xl animate-pulse"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold tracking-wider text-clinical-600 uppercase block">Portal EQA PT</span>
+                        <h1 class="text-lg font-extrabold text-navy-900 leading-tight">MKA Kota Bharu</h1>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#pengenalan" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Utama</a>
+                    <a href="#misi-visi" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Misi & Visi</a>
+                    <a href="#tujuan" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Tujuan</a>
+                    <a href="#carta-organisasi" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Carta Organisasi</a>
+                    <a href="#statistik" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Statistik & Keputusan</a>
+                    <a href="#alur-kerja" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Alur Kerja</a>
+                    <a href="#muat-turun" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-clinical-600 hover:bg-slate-50 transition-all">Pusat Muat Turun</a>
+                </div>
+
+                <!-- Butang Hubungi & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#hubungi" class="hidden lg:inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-clinical-600 hover:bg-clinical-700 shadow-lg shadow-clinical-600/15 hover:shadow-clinical-600/30 transition-all duration-200">
+                        <i class="fa-solid fa-envelope-open-text mr-2"></i> Hubungi Kami
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-clinical-600 hover:bg-slate-100 transition-all focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white shadow-inner animate-fadeIn">
+            <div class="px-4 py-4 space-y-1">
+                <a href="#pengenalan" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-house-chimney w-6 text-slate-400"></i> Utama
+                </a>
+                <a href="#misi-visi" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-bullseye w-6 text-slate-400"></i> Misi & Visi
+                </a>
+                <a href="#tujuan" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-clipboard-question w-6 text-slate-400"></i> Tujuan & Objektif
+                </a>
+                <a href="#carta-organisasi" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-sitemap w-6 text-slate-400"></i> Carta Organisasi
+                </a>
+                <a href="#statistik" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-chart-line w-6 text-slate-400"></i> Statistik & Prestasi
+                </a>
+                <a href="#alur-kerja" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-arrow-turn-down w-6 rotate-90 text-slate-400"></i> Alur Kerja EQA
+                </a>
+                <a href="#muat-turun" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-slate-700 font-semibold hover:bg-slate-50 hover:text-clinical-600 transition-all">
+                    <i class="fa-solid fa-download w-6 text-slate-400"></i> Pusat Muat Turun
+                </a>
+                <a href="#hubungi" class="mobile-nav-link flex items-center py-3 px-4 rounded-xl text-white bg-clinical-600 font-semibold hover:bg-clinical-700 transition-all justify-center text-center mt-3">
+                    <i class="fa-solid fa-phone mr-2"></i> Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-clinical-950 to-slate-900 text-white py-16 md:py-24 px-4">
+        <!-- Background Grid Effect & Circles -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#0d9488_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="absolute top-1/4 -left-12 w-64 h-64 bg-clinical-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 -right-12 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-clinical-500/10 border border-clinical-500/30 text-clinical-300 text-xs font-bold tracking-wider uppercase mx-auto lg:mx-0">
+                    <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Sesi Penilaian EQA PT 2026 Sedang Berjalan
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                    Program Jaminan Kualiti Luaran <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-cyan-200 to-emerald-300">
+                        Ujian Syphilis (Sifilis)
+                    </span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Sistem pengawasan dan penilaian kompetensi diagnostik makmal peringkat daerah dan negeri di bawah seliaan teknikal pakar unit patologi <strong class="text-white font-semibold">Makmal Kesihatan Awam Kota Bharu (MKA KB)</strong>.
+                </p>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#statistik" class="px-6 py-3.5 bg-clinical-500 hover:bg-clinical-600 text-white font-bold rounded-xl shadow-lg shadow-clinical-500/30 hover:scale-105 transform transition-all duration-200">
+                        <i class="fa-solid fa-chart-column mr-2"></i> Lihat Keputusan Prestasi
+                    </a>
+                    <a href="#pengenalan" class="px-6 py-3.5 bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold rounded-xl border border-slate-700 hover:text-white transition-all">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Feature Cards (Diseases Lab Aesthetic) -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl hover:border-clinical-500/40 transition-all duration-300 shadow-xl group">
+                    <div class="p-3 bg-clinical-500/20 rounded-xl text-teal-300 w-fit mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-hospital-user text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-white block mb-1">114+</span>
+                    <span class="text-xs text-slate-400 font-medium">Makmal Berdaftar</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl hover:border-clinical-500/40 transition-all duration-300 shadow-xl group">
+                    <div class="p-3 bg-emerald-500/20 rounded-xl text-emerald-300 w-fit mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-vial-circle-check text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-white block mb-1">98.5%</span>
+                    <span class="text-xs text-slate-400 font-medium">Pematuhan Piawaian</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl hover:border-clinical-500/40 transition-all duration-300 shadow-xl group">
+                    <div class="p-3 bg-cyan-500/20 rounded-xl text-cyan-300 w-fit mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-dna text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-white block mb-1">Cycle 02</span>
+                    <span class="text-xs text-slate-400 font-medium">Siri Penilaian Terkini</span>
+                </div>
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-2xl hover:border-clinical-500/40 transition-all duration-300 shadow-xl group">
+                    <div class="p-3 bg-purple-500/20 rounded-xl text-purple-300 w-fit mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-waveform text-xl"></i>
+                    </div>
+                    <span class="text-3xl font-bold text-white block mb-1">100%</span>
+                    <span class="text-xs text-slate-400 font-medium">Pelaporan Digital</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+        <!-- Pengenalan Section -->
+        <section id="pengenalan" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Image/Graphics Area -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -top-4 -left-4 w-72 h-72 bg-clinical-500/10 rounded-3xl -z-10"></div>
+                    <div class="bg-white p-4 rounded-3xl shadow-xl border border-slate-100 relative">
+                        <img src="https://placehold.co/600x600/115e59/ffffff?text=Ujian+Makmal+Sifilis+MKA" 
+                             alt="Laboratori Patologi MKA Kota Bharu" 
+                             class="rounded-2xl w-full h-auto object-cover object-center shadow-md hover:scale-[1.02] transition-transform duration-300"
+                             onerror="this.src='https://placehold.co/600x600/134e4a/ffffff?text=EQA+Syphilis+Lab'">
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+                            <div class="p-3 bg-emerald-500 rounded-xl text-white">
+                                <i class="fa-solid fa-award text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase">Status Akreditasi</h4>
+                                <p class="text-sm font-extrabold text-navy-900">ISO 15189 Berdaftar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-sm font-bold tracking-wider text-clinical-600 uppercase block">Kualiti Membina Keyakinan</span>
+                        <h3 class="text-3xl font-extrabold text-navy-900 leading-tight">Mengenai EQA PT Syphilis</h3>
+                    </div>
+                    
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Program <strong class="text-navy-900">Ujian Kemahiran Jaminan Kualiti Luaran (External Quality Assessment Proficiency Testing - EQA PT)</strong> untuk Sifilis adalah inisiatif sistematik yang direkabentuk untuk memantau, menilai, dan mengekalkan kecekapan pengujian serologi sifilis.
+                    </p>
+                    
+                    <p class="text-slate-600 leading-relaxed">
+                        Sifilis kekal menjadi tumpuan utama kesihatan awam demi mencegah transmisi kongenital dan jangkitan aktif. Makmal Kesihatan Awam Kota Bharu memikul tanggungjawab membekalkan panel sampel ujian kawalan kualiti, menganalisis keputusan penyertaan makmal di hospital kerajaan, klinik kesihatan, dan fasiliti swasta, serta mengesyorkan tindakan pembetulan (corrective actions) sekiranya berlaku ralat diagnostik.
+                    </p>
+
+                    <div class="border-l-4 border-clinical-500 pl-4 py-1 bg-clinical-50/50 rounded-r-lg">
+                        <p class="text-sm text-clinical-800 italic font-medium">
+                            "Ketepatan keputusan ujian serologi sifilis (contohnya ujian VDRL, RPR, TPPA) di makmal barisan hadapan adalah kritikal bagi menentukan pelan rawatan pesakit yang tepat tanpa lengah."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="misi-visi" class="scroll-mt-24 bg-gradient-to-r from-clinical-900 to-teal-950 text-white rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl">
+            <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+            
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch">
+                <!-- Visi Card -->
+                <div class="flex flex-col justify-between space-y-6 border-b md:border-b-0 md:border-r border-teal-800/60 pb-8 md:pb-0 md:pr-12">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center justify-center p-3 bg-teal-500/20 rounded-2xl text-teal-300 w-fit">
+                            <i class="fa-solid fa-eye text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold tracking-wide">Visi Kami</h3>
+                        <p class="text-teal-100 text-lg leading-relaxed font-light">
+                            Menjadi pusat rujukan makmal kesihatan awam yang cemerlang, dinamik, dan diyakini menerusi pematuhan piawaian kualiti tertinggi bagi diagnosis Sifilis di seluruh Pantai Timur Malaysia.
+                        </p>
+                    </div>
+                    <div class="text-xs text-teal-400 font-bold tracking-widest uppercase">
+                        #PenerajuKualitiKlinikal
+                    </div>
+                </div>
+
+                <!-- Misi Card -->
+                <div class="flex flex-col justify-between space-y-6 pt-8 md:pt-0">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center justify-center p-3 bg-cyan-500/20 rounded-2xl text-cyan-300 w-fit">
+                            <i class="fa-solid fa-bullseye text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold tracking-wide">Misi Kami</h3>
+                        <p class="text-teal-100 text-lg leading-relaxed font-light">
+                            Memastikan integriti keputusan ujian makmal Sifilis terjaga melalui penyediaan skim EQA PT yang berkualiti, pengedaran sampel rujukan yang stabil, penganalisan data yang telus, serta program peningkatan kecekapan teknikal yang berterusan.
+                        </p>
+                    </div>
+                    <div class="text-xs text-cyan-400 font-bold tracking-widest uppercase">
+                        #SainsUntukKesihatanKomuniti
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tujuan" class="scroll-mt-24 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-sm font-bold tracking-wider text-clinical-600 uppercase block">Matlamat Utama</span>
+                <h3 class="text-3xl font-extrabold text-navy-900">Tujuan & Objektif Program EQA</h3>
+                <p class="text-slate-500">Program EQA PT Syphilis dijalankan dengan mandat kualiti yang ketat bagi memastikan setiap makmal maklum akan tahap keupayaan masing-masing.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Objektif Card 1 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-clinical-50 text-clinical-600 flex items-center justify-center text-xl font-bold group-hover:bg-clinical-500 group-hover:text-white transition-all duration-300">
+                            01
+                        </div>
+                        <h4 class="text-lg font-bold text-navy-900">Penilaian Kompetensi</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Menilai secara berkala keupayaan teknikal dan kecekapan juruteknologi makmal perubatan (JTMP) dalam menjalankan ujian serologi Sifilis.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center text-clinical-600 text-xs font-bold gap-1 cursor-pointer">
+                        Standard Kebangsaan <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Objektif Card 2 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-clinical-50 text-clinical-600 flex items-center justify-center text-xl font-bold group-hover:bg-clinical-500 group-hover:text-white transition-all duration-300">
+                            02
+                        </div>
+                        <h4 class="text-lg font-bold text-navy-900">Pengurangan Ralat</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Mengenal pasti kelemahan reagen, kegagalan mekanikal mesin penganalisis, ralat manual proses kerja, atau ketidaktepatan pentafsiran keputusan makmal secepat mungkin.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center text-clinical-600 text-xs font-bold gap-1 cursor-pointer">
+                        Pencegahan Ralat Klinikal <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Objektif Card 3 -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-clinical-50 text-clinical-600 flex items-center justify-center text-xl font-bold group-hover:bg-clinical-500 group-hover:text-white transition-all duration-300">
+                            03
+                        </div>
+                        <h4 class="text-lg font-bold text-navy-900">Pendidikan Berterusan</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Menyediakan maklum balas bermakna, latihan, dan bimbingan teknikal kepada makmal yang merekodkan keputusan bercanggah atau tidak memuaskan.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center text-clinical-600 text-xs font-bold gap-1 cursor-pointer">
+                        Peningkatan Berterusan <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="carta-organisasi" class="scroll-mt-24 space-y-12 bg-slate-100/50 p-8 md:p-12 rounded-3xl border border-slate-200/60">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-xs font-bold tracking-widest text-clinical-600 uppercase bg-clinical-50 px-3.5 py-1.5 rounded-full border border-clinical-100">Struktur Kepimpinan</span>
+                <h3 class="text-3xl font-extrabold text-navy-900">Carta Organisasi EQA PT Syphilis</h3>
+                <p class="text-slate-500 text-sm">Pasukan profesional di sebalik penyelarasan, penyediaan sampel, dan audit program jaminan kualiti.</p>
+            </div>
+
+            <!-- Organogram Grid (Modern & Mobile-Friendly) -->
+            <div class="space-y-8 max-w-5xl mx-auto">
+                
+                <!-- Tier 1: Penaung / Pengarah -->
+                <div class="flex justify-center">
+                    <div class="bg-gradient-to-br from-clinical-700 to-clinical-800 text-white p-6 rounded-2xl text-center shadow-lg border border-clinical-600 w-full sm:w-80 relative group hover:-translate-y-1 transition-transform">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-400 text-slate-950 text-[10px] font-extrabold uppercase px-3 py-0.5 rounded-full shadow">
+                            Penaung Utama
+                        </div>
+                        <div class="w-16 h-16 rounded-full bg-white/20 mx-auto mb-3 flex items-center justify-center border border-white/30">
+                            <i class="fa-solid fa-user-tie text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-lg leading-tight">Dr. Norazah binti Ahmad</h4>
+                        <p class="text-xs text-teal-200 mt-1">Pengarah MKA Kota Bharu</p>
+                    </div>
+                </div>
+
+                <!-- Vertical Line Connector -->
+                <div class="w-1 h-8 bg-clinical-200 mx-auto -mt-4"></div>
+
+                <!-- Tier 2: Penyelaras Program -->
+                <div class="flex justify-center -mt-4">
+                    <div class="bg-white p-6 rounded-2xl text-center shadow-md border border-slate-200 w-full sm:w-80 hover:-translate-y-1 transition-transform group">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-clinical-500 text-white text-[10px] font-extrabold uppercase px-3 py-0.5 rounded-full shadow">
+                            Penyelaras EQA
+                        </div>
+                        <div class="w-16 h-16 rounded-full bg-clinical-50 mx-auto mb-3 flex items-center justify-center border border-clinical-100 group-hover:bg-clinical-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-user-doctor text-2xl text-clinical-600 group-hover:text-white"></i>
+                        </div>
+                        <h4 class="font-bold text-base text-navy-900 leading-tight">Puan Hajah Azlina binti Yusuf</h4>
+                        <p class="text-xs text-slate-500 mt-1">Ketua Pegawai Sains (Kaji Kuman)</p>
+                    </div>
+                </div>
+
+                <!-- Connecting Line Split -->
+                <div class="relative w-full max-w-xl mx-auto hidden sm:block">
+                    <div class="w-1 h-8 bg-clinical-200 mx-auto"></div>
+                    <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-clinical-200"></div>
+                </div>
+
+                <!-- Tier 3: Sub-units (Penyediaan & Analisis) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto pt-4">
+                    <!-- Unit Penyediaan Sampel -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all text-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <h5 class="font-bold text-sm text-slate-900">Unit Penyediaan & Pencirian Panel</h5>
+                        <p class="text-xs text-slate-500 mt-1 font-medium">Urusan pengumpulan sera, penyaringan titer, saringan penyakit bawaan darah, dan ujian penstabilan.</p>
+                        <div class="mt-3 flex justify-center gap-2">
+                            <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">Encik Wan Azmil (JTMP)</span>
+                        </div>
+                    </div>
+
+                    <!-- Unit Statistik & Pelaporan -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all text-center">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h5 class="font-bold text-sm text-slate-900">Unit Logistik, Statistik & Pelaporan</h5>
+                        <p class="text-xs text-slate-500 mt-1 font-medium">Bertanggungjawab terhadap pendaftaran, pembungkusan rantaian sejuk, pengedaran sampel & pelaporan web.</p>
+                        <div class="mt-3 flex justify-center gap-2">
+                            <span class="text-[10px] font-semibold bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded-full">Puan Siti Rohani (JTMP)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="statistik" class="scroll-mt-24 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-sm font-bold tracking-wider text-clinical-600 uppercase block">Data Prestasi Semasa</span>
+                <h3 class="text-3xl font-extrabold text-navy-900">Prestasi Keseluruhan & Penyertaan</h3>
+                <p class="text-slate-500">Peta analitik visual pencapaian makmal-makmal kerajaan & swasta di Kelantan bagi kitaran EQA PT tahun 2024 - 2026.</p>
+            </div>
+
+            <!-- Status Indicator Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="p-3.5 bg-clinical-50 text-clinical-600 rounded-xl">
+                        <i class="fa-solid fa-hospital text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase">Hospital Penyerta</span>
+                        <h4 class="text-2xl font-bold text-navy-900 mt-0.5">14 Buah</h4>
+                    </div>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="p-3.5 bg-teal-50 text-teal-600 rounded-xl">
+                        <i class="fa-solid fa-clinic-medical text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase">Klinik Kesihatan</span>
+                        <h4 class="text-2xl font-bold text-navy-900 mt-0.5">92 Buah</h4>
+                    </div>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="p-3.5 bg-cyan-50 text-cyan-600 rounded-xl">
+                        <i class="fa-solid fa-flask text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase">Makmal Swasta</span>
+                        <h4 class="text-2xl font-bold text-navy-900 mt-0.5">8 Buah</h4>
+                    </div>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="p-3.5 bg-emerald-50 text-emerald-600 rounded-xl">
+                        <i class="fa-solid fa-circle-check text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase">Lulus 100% Skor</span>
+                        <h4 class="text-2xl font-bold text-navy-900 mt-0.5">94.7% Makmal</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphical Charts Dashboard -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Bar Chart: Penyertaan Makmal mengikut daerah (Chart.js) -->
+                <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-150/70 shadow-lg space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <h4 class="font-extrabold text-slate-900">Jumlah Penyertaan Mengikut Jajahan (Daerah)</h4>
+                            <p class="text-xs text-slate-500">Kitaran penuh EQA PT 2025</p>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">Tahunan</span>
+                    </div>
+                    <div class="relative h-80 w-full">
+                        <canvas id="participationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Doughnut Chart: Performance Analysis -->
+                <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-slate-150/70 shadow-lg space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                            <div>
+                                <h4 class="font-extrabold text-slate-900">Analisis Gred & Keputusan PT</h4>
+                                <p class="text-xs text-slate-500">Pusingan 1 Tahun 2026</p>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded bg-teal-50 text-teal-700">Terkini</span>
+                        </div>
+                        <div class="relative h-64 w-full flex items-center justify-center">
+                            <canvas id="gradeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center pt-4 border-t border-slate-100">
+                        <div>
+                            <span class="text-[10px] font-bold text-emerald-500 uppercase block">Cemerlang</span>
+                            <span class="text-sm font-extrabold text-slate-800">108</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-500 uppercase block">Sederhana</span>
+                            <span class="text-sm font-extrabold text-slate-800">5</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-rose-500 uppercase block">Perlu Audit</span>
+                            <span class="text-sm font-extrabold text-slate-800">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="alur-kerja" class="scroll-mt-24 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-sm font-bold tracking-wider text-clinical-600 uppercase block">Prosedur Kerja Standard (SOP)</span>
+                <h3 class="text-3xl font-extrabold text-navy-900">Alur Kerja Program EQA Syphilis</h3>
+                <p class="text-slate-500">Berikut adalah fasa pelaksanaan program jaminan kualiti luaran dari pendaftaran hingga penganalisan maklum balas.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto pl-6 sm:pl-0">
+                <!-- Vertical Center Line for desktop -->
+                <div class="absolute left-6 sm:left-1/2 top-4 bottom-4 w-1 bg-gradient-to-b from-clinical-500 via-teal-100 to-slate-200 transform -translate-x-1/2"></div>
+
+                <!-- Step 1 (Left) -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 group">
+                    <div class="sm:w-[45%] bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all sm:text-right relative">
+                        <span class="text-xs font-extrabold text-clinical-600 uppercase tracking-widest block mb-1">Fasa 1</span>
+                        <h4 class="text-lg font-bold text-navy-900 mb-2">Pendaftaran & Pembaharuan</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Makmal-makmal kesihatan primer dan hospital mendaftar penyertaan secara dalam talian pada permulaan kitaran tahunan bagi menetapkan jumlah sampel yang diperlukan.
+                        </p>
+                    </div>
+                    <!-- Indicator Dot -->
+                    <div class="absolute left-0 sm:left-1/2 w-8 h-8 rounded-full bg-clinical-500 border-4 border-white shadow-md transform -translate-x-[14px] sm:-translate-x-1/2 z-10 flex items-center justify-center text-white text-[10px] font-bold">
+                        1
+                    </div>
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                </div>
+
+                <!-- Step 2 (Right) -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 group">
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                    <!-- Indicator Dot -->
+                    <div class="absolute left-0 sm:left-1/2 w-8 h-8 rounded-full bg-clinical-600 border-4 border-white shadow-md transform -translate-x-[14px] sm:-translate-x-1/2 z-10 flex items-center justify-center text-white text-[10px] font-bold">
+                        2
+                    </div>
+                    <div class="sm:w-[45%] bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all relative">
+                        <span class="text-xs font-extrabold text-clinical-600 uppercase tracking-widest block mb-1">Fasa 2</span>
+                        <h4 class="text-lg font-bold text-navy-900 mb-2">Penyediaan & Pengedaran Panel</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            MKA Kota Bharu menyediakan set sampel serum/plasma sifilis yang telah dinyahaktifkan dan dicarakterisasi dengan teliti, kemudian mengedarkannya melalui kurier khas berantai sejuk.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 (Left) -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between mb-12 group">
+                    <div class="sm:w-[45%] bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all sm:text-right relative">
+                        <span class="text-xs font-extrabold text-clinical-600 uppercase tracking-widest block mb-1">Fasa 3</span>
+                        <h4 class="text-lg font-bold text-navy-900 mb-2">Ujian & Penghantaran Keputusan</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Makmal penyerta melakukan ujian (cth. RPR, TPPA) mengikut jadual operasi harian biasa (tanpa layanan istimewa) dan menyerahkan keputusan dalam tempoh 14 hari bekerja.
+                        </p>
+                    </div>
+                    <!-- Indicator Dot -->
+                    <div class="absolute left-0 sm:left-1/2 w-8 h-8 rounded-full bg-teal-500 border-4 border-white shadow-md transform -translate-x-[14px] sm:-translate-x-1/2 z-10 flex items-center justify-center text-white text-[10px] font-bold">
+                        3
+                    </div>
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                </div>
+
+                <!-- Step 4 (Right) -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group">
+                    <div class="hidden sm:block sm:w-[45%]"></div>
+                    <!-- Indicator Dot -->
+                    <div class="absolute left-0 sm:left-1/2 w-8 h-8 rounded-full bg-emerald-500 border-4 border-white shadow-md transform -translate-x-[14px] sm:-translate-x-1/2 z-10 flex items-center justify-center text-white text-[10px] font-bold">
+                        4
+                    </div>
+                    <div class="sm:w-[45%] bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all relative">
+                        <span class="text-xs font-extrabold text-clinical-600 uppercase tracking-widest block mb-1">Fasa 4</span>
+                        <h4 class="text-lg font-bold text-navy-900 mb-2">Penilaian, Skor & Audit</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            MKA KB menganalisis pematuhan dan pemarkahan. Laporan prestasi individu diedarkan. Mana-mana makmal berprestasi lemah (outlier) akan dipanggil untuk tujuan bimbingan / corrective action.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="muat-turun" class="scroll-mt-24 space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <span class="text-sm font-bold tracking-wider text-clinical-600 uppercase block">Arkib Dokumentasi</span>
+                <h3 class="text-3xl font-extrabold text-navy-900">Zon Muat Turun</h3>
+                <p class="text-slate-500">Muat turun manual kualiti, borang pelaporan data, jadual edaran panel, dan dokumen rujukan saintifik berkaitan Sifilis di sini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Document Card 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-150 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl group-hover:bg-teal-500 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-950 leading-snug">Manual Skim EQA PT Syphilis Edisi 2026</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Garis panduan rasmi, jadual tarikh edaran sampel untuk Kitaran 1, Kitaran 2 dan kriteria kelulusan pemarkahan.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between text-xs font-semibold pt-4 border-t border-slate-50">
+                        <span class="text-slate-400">PDF • 2.4 MB</span>
+                        <button onclick="simulasiMuatTurun('Manual_EQA_Syphilis_2026.pdf')" class="text-clinical-600 hover:text-clinical-800 flex items-center gap-1 font-bold">
+                            Muat Turun <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-150 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-950 leading-snug">Borang Pelaporan Keputusan (Excel Format)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Templat rasmi memasukkan data titer RPR dan pengesahan TPPA bagi tujuan muat naik portal utama.</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between text-xs font-semibold pt-4 border-t border-slate-50">
+                        <span class="text-slate-400">XLSX • 180 KB</span>
+                        <button onclick="simulasiMuatTurun('Borang_Keputusan_PT_Sifilis.xlsx')" class="text-clinical-600 hover:text-clinical-800 flex items-center gap-1 font-bold">
+                            Muat Turun <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Document Card 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-150 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl group-hover:bg-purple-500 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-950 leading-snug">Garis Panduan Tindakan Pembetulan (CAPA)</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">SOP komprehensif bagi makmal yang gagal mendapat skor lulus (keputusan palsu positif/negatif).</p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between text-xs font-semibold pt-4 border-t border-slate-50">
+                        <span class="text-slate-400">PDF • 1.1 MB</span>
+                        <button onclick="simulasiMuatTurun('Manual_CAPA_PT_Sifilis.pdf')" class="text-clinical-600 hover:text-clinical-800 flex items-center gap-1 font-bold">
+                            Muat Turun <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hubungi" class="scroll-mt-24 space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-white rounded-3xl overflow-hidden border border-slate-150 shadow-xl">
+                <!-- Info Kolum -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-clinical-800 to-teal-950 p-8 md:p-12 text-white flex flex-col justify-between space-y-12 relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-teal-300">MKA Kota Bharu</span>
+                        <h3 class="text-3xl font-extrabold">Hubungi Pasukan EQA Syphilis</h3>
+                        <p class="text-teal-100 text-sm leading-relaxed">
+                            Sebarang kemusykilan berkenaan tarikh edaran, sampel yang pecah semasa penerimaan, atau ketidaksesuaian keputusan panel, sila hubungi meja bantuan kami dengan kadar segera.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6 relative z-10">
+                        <!-- Alamat -->
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-white/10 rounded-lg text-teal-300">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-teal-200">Alamat Surat-menurat</h4>
+                                <p class="text-sm text-slate-100 mt-0.5">
+                                    Makmal Kesihatan Awam Kota Bharu,<br>
+                                    Jalan Guchil Bayam, 15200 Kota Bharu, Kelantan.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Telefon/Emel -->
+                        <div class="flex items-start gap-4">
+                            <div class="p-2 bg-white/10 rounded-lg text-teal-300">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase text-teal-200">Hubungan Langsung</h4>
+                                <p class="text-sm text-slate-100 mt-0.5">+609-741 3300</p>
+                                <p class="text-xs text-teal-200 mt-0.5">mka_kb@moh.gov.my</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-[10px] text-teal-300 font-semibold relative z-10">
+                        Waktu Operasi: Ahad - Khamis | 8:00 AM - 5:00 PM
+                    </div>
+                </div>
+
+                <!-- Borang Hubungi Moden -->
+                <div class="lg:col-span-7 p-8 md:p-12 space-y-6">
+                    <div>
+                        <h4 class="text-xl font-bold text-navy-900">Kirim Mesej Pintar</h4>
+                        <p class="text-xs text-slate-500 mt-1">Kami akan maklum balas dalam tempoh 24 jam waktu bekerja.</p>
+                    </div>
+
+                    <form id="contactForm" onsubmit="hantarBorang(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nama Penuh Pengirim</label>
+                                <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-clinical-500 focus:ring-2 focus:ring-clinical-500/10 text-sm transition-all" placeholder="cth. Dr. Ahmad Fauzi">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nama Makmal / Jabatan</label>
+                                <input type="text" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-clinical-500 focus:ring-2 focus:ring-clinical-500/10 text-sm transition-all" placeholder="cth. Patologi Hospital KB">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Alamat Emel Rasmi</label>
+                                <input type="email" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-clinical-500 focus:ring-2 focus:ring-clinical-500/10 text-sm transition-all" placeholder="cth. lab_kb@moh.gov.my">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Kategori Kemusykilan</label>
+                                <select class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-clinical-500 focus:ring-2 focus:ring-clinical-500/10 text-sm transition-all">
+                                    <option>Kerosakan Sampel / Tiada Penerimaan</option>
+                                    <option>Kelewatan Penghantaran Panel</option>
+                                    <option>Kemusykilan Teknikal Skim PT</option>
+                                    <option>Pendaftaran / Masalah Portal</option>
+                                    <option>Lain-lain Hal</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Perincian Mesej / Isu</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-clinical-500 focus:ring-2 focus:ring-clinical-500/10 text-sm transition-all" placeholder="Sila nyatakan ID Makmal dan isu dengan terperinci..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-clinical-600 hover:bg-clinical-700 text-white font-bold rounded-xl shadow-lg shadow-clinical-600/10 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Hantar Pertanyaan Rasmi
+                        </button>
+                    </form>
+
+                    <!-- Alert / Status Message Container (No alerts, inside UI message) -->
+                    <div id="statusMessage" class="hidden p-4 rounded-xl text-sm font-semibold animate-fadeIn"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-navy-900 text-slate-400 py-12 px-4 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            
+            <div class="md:col-span-6 space-y-4 text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2 text-white">
+                    <i class="fa-solid fa-microscope text-2xl text-clinical-400"></i>
+                    <span class="font-extrabold text-lg">Makmal Kesihatan Awam Kota Bharu</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+                    Portal jaminan kualiti luaran ini adalah hak milik unit patologi dan kawalan kualiti Makmal Kesihatan Awam Kota Bharu (MKA KB), Kementerian Kesihatan Malaysia.
+                </p>
+            </div>
+
+            <div class="md:col-span-6 flex flex-col sm:flex-row items-center justify-center md:justify-end gap-6 text-xs text-slate-400">
+                <a href="#pengenalan" class="hover:text-white transition-all">Utama</a>
+                <a href="#carta-organisasi" class="hover:text-white transition-all">Organisasi</a>
+                <a href="#statistik" class="hover:text-white transition-all">Statistik & Data</a>
+                <a href="#muat-turun" class="hover:text-white transition-all">Dokumen</a>
+                <span class="text-slate-600 hidden sm:inline">|</span>
+                <span class="text-slate-500">© 2026 MKA KB. Hak Cipta Terpelihara.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.className = 'fa-solid fa-xmark text-xl text-rose-500';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl text-slate-600';
+            }
+        });
+
+        // Close mobile menu on nav link click
+        const navLinks = document.querySelectorAll('.mobile-nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-xl text-slate-600';
+            });
+        });
+
+        // Initialize Charts
+        window.onload = function() {
+            // Chart 1: Participation by Jajahan (Bar Chart)
+            const ctxParticipation = document.getElementById('participationChart').getContext('2d');
+            new Chart(ctxParticipation, {
+                type: 'bar',
+                data: {
+                    labels: ['Kota Bharu', 'Pasir Mas', 'Tumpat', 'Bachok', 'Tanah Merah', 'Pasir Puteh', 'Kuala Krai', 'Machang', 'Gua Musang', 'Jeli'],
+                    datasets: [{
+                        label: 'Bilangan Makmal Berdaftar',
+                        data: [42, 14, 8, 9, 11, 10, 8, 6, 4, 2],
+                        backgroundColor: '#0d9488',
+                        borderColor: '#0f766e',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        hoverBackgroundColor: '#0f766e'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#e2e8f0'
+                            },
+                            ticks: {
+                                color: '#64748b'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#64748b',
+                                font: {
+                                    size: 11
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Grade distribution (Doughnut Chart)
+            const ctxGrade = document.getElementById('gradeChart').getContext('2d');
+            new Chart(ctxGrade, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Skor Penuh (100%)', 'Lulus Berperhatian (80-99%)', 'Gagal Skor (<80%)'],
+                    datasets: [{
+                        data: [108, 5, 1],
+                        backgroundColor: [
+                            '#10b981', // emerald-500
+                            '#f59e0b', // amber-500
+                            '#ef4444'  // rose-500
+                        ],
+                        borderWidth: 4,
+                        borderColor: '#ffffff',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 11
+                                },
+                                boxWidth: 12,
+                                padding: 15
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        };
+
+        // Form Submit Simulation (Instead of using unsafe alert())
+        function hantarBorang(event) {
+            event.preventDefault();
+            const statusBox = document.getElementById('statusMessage');
+            
+            // Set message & styles
+            statusBox.className = "p-4 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 mt-4 animate-fadeIn";
+            statusBox.innerHTML = "<i class='fa-solid fa-circle-check mr-2'></i> Mesej anda berjaya dihantar ke sistem tiket MKA Kota Bharu! Pegawai bertugas akan segera menganalisis tiket anda.";
+            
+            // Reset Form Fields
+            document.getElementById('contactForm').reset();
+
+            // Hide after 6 seconds
+            setTimeout(() => {
+                statusBox.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Download Simulation Message (Instead of real downloading)
+        function simulasiMuatTurun(namaFail) {
+            const statusBox = document.getElementById('statusMessage');
+            statusBox.className = "p-4 rounded-xl text-sm font-semibold bg-blue-100 text-blue-800 border border-blue-200 mt-4 fixed bottom-6 right-6 z-50 shadow-2xl animate-fadeIn max-w-sm";
+            statusBox.innerHTML = `<i class='fa-solid fa-file-arrow-down mr-2'></i> Memulakan muat turun: <strong>${namaFail}</strong>...`;
+            statusBox.classList.remove('hidden');
+
+            setTimeout(() => {
+                statusBox.classList.add('hidden');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
